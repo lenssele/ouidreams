@@ -106,6 +106,7 @@ h2 .l2,h1 .l2{display:block;background:linear-gradient(100deg,var(--g2),var(--g)
 
 /* frise de prix */
 .frise{list-style:none;display:flex;align-items:center;justify-content:center;gap:14px;margin:40px auto 0}
+[hidden]{display:none!important}
 .fc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:190px;padding:20px 22px 18px;border-radius:var(--r2);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
 .fc.on{min-width:230px;padding:24px 28px 20px;background:linear-gradient(180deg,rgba(161,209,147,.16),rgba(161,209,147,.05));box-shadow:inset 0 0 0 1.5px var(--g),0 0 0 0 var(--glow);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:inset 0 0 0 1.5px var(--g2),0 0 34px 2px var(--glow)}}
@@ -716,7 +717,8 @@ v=v.toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,40)||"direct";localStorage.
       tous("[data-lance]",function(e){e.hidden=true});
       tous("[data-apres]",function(e){e.hidden=false});
       tous("[data-final-case]",function(e){e.classList.add("on")});
-      tous("[data-quand]",function(e){e.textContent="dès maintenant"});
+      tous("[data-quand]",function(e){e.textContent="paiement unique"});
+      tous("[data-final-case] .fl",function(e){e.textContent="Prix"});
       tous("[data-val]",function(e){e.textContent=CONFIG.prixFinal});
       if(CONFIG.lienFinal)lien=CONFIG.lienFinal;
       return false;
